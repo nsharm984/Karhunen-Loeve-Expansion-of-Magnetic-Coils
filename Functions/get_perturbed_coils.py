@@ -12,6 +12,7 @@ def gp_perturbation_analytic(curve, sigma, length_scale, n_terms=None, rng=None)
     n_terms = n_terms if n_terms is not None else curve.order
     d = t[:, None] - t[None, :]
     k = np.arange(1,n_terms+1) # (n,)
+    length_scale = length_scale*2*np.pi # convert to radians
 
     S_n = sigma**2 * length_scale * 1/np.sqrt(2 * np.pi) * np.exp(-0.5 * (length_scale *k)**2) # (n,)
     c0 = sigma**2 * length_scale * 1/np.sqrt(2 * np.pi) * rng.standard_normal(3) # (3,)
